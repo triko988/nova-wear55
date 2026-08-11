@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA WEAR</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Tahoma,sans-serif;background:#f8f7f4;color:#141414}
+.top{background:#0d0d0d;color:#fff;padding:9px 6%;font-size:13px;text-align:center}
+header{position:sticky;top:0;z-index:10;background:#fffdfbdf;backdrop-filter:blur(12px);border-bottom:1px solid #eee;padding:15px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:950;line-height:.8;letter-spacing:1px}.logo small{font-size:9px;letter-spacing:3px;color:#9a6a28}
+nav{display:flex;gap:28px}nav a{text-decoration:none;color:#222;font-weight:700;font-size:14px}
+.actions{display:flex;align-items:center;gap:15px}.lang{position:relative}.lang button{border:0;background:none;font-weight:700;cursor:pointer;padding:8px}.lang-menu{display:none;position:absolute;right:0;top:38px;background:white;border:1px solid #eee;border-radius:10px;box-shadow:0 10px 30px #0002;overflow:hidden;min-width:125px}.lang-menu button{display:block;width:100%;padding:12px;text-align:right;background:#fff;border:0;cursor:pointer}.lang-menu button:hover{background:#f5f5f5}
+.hero{min-height:600px;background:radial-gradient(circle at 78% 50%,#26333c 0,#111820 35%,#090c10 72%);color:white;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;padding:50px 7%;overflow:hidden}
+.hero-copy{z-index:2}.eyebrow{color:#d5a45d;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(42px,6vw,78px);line-height:.95;margin:18px 0}.hero h1 span{color:#e1a95b}.hero p{max-width:470px;color:#d8d8d8;font-size:18px;line-height:1.7}.btn{border:0;border-radius:10px;padding:14px 23px;font-weight:800;cursor:pointer}.primary{background:#fff;color:#111}.dark{background:#111;color:#fff}.hero-product{height:520px;display:flex;align-items:center;justify-content:center;position:relative}.ring{position:absolute;width:410px;height:410px;border:3px solid #e8c58f;border-radius:50%;box-shadow:0 0 35px #d6aa63aa}.hero-product img{position:relative;z-index:1;width:min(82%,480px);max-height:500px;object-fit:contain;filter:drop-shadow(0 30px 30px #0008);mix-blend-mode:screen}
+.features{background:#fff;padding:25px 6%;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-bottom:1px solid #eee}.feature{display:flex;gap:12px;align-items:center}.feature b{display:block}.feature span{font-size:12px;color:#777}
+section{padding:65px 6%}.title{text-align:center;margin-bottom:35px}.title small{color:#b07b34;font-weight:800}.title h2{font-size:35px;margin:8px}
+
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tab{border:1.5px solid #ddd;background:#fff;padding:10px 20px;border-radius:30px;font-weight:800;font-size:13.5px;cursor:pointer;color:#444}
+.tab.active{background:#111;border-color:#111;color:#fff}
+
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1150px;margin:auto}
+.card{background:#fff;border:1px solid #eee;border-radius:18px;overflow:hidden;position:relative}
+.pic{height:300px;background:#f2f1ee;display:flex;align-items:center;justify-content:center;position:relative}
+.pic img{width:78%;height:88%;object-fit:contain}
+.season-badge{position:absolute;top:12px;right:12px;background:#111;color:#fff;font-size:11px;font-weight:800;padding:5px 11px;border-radius:20px}
+.season-badge.summer{background:#c9862f}
+.season-badge.winter{background:#2c4a63}
+.card-body{padding:18px}
+.card-body h3{font-size:16.5px;margin:0 0 4px}
+.card-body .cat-line{font-size:12px;color:#999;margin-bottom:8px}
+.price{font-weight:900;font-size:19px;margin:6px 0 12px}
+.card button{width:100%}
+
+.promo{background:#eee6d8;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}.promo h2{font-size:42px;margin:10px 0}.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.check{background:#fff8;padding:20px;border-radius:14px}.check b{display:block;margin-bottom:6px}
+
+.print-section{background:#fff}
+.print-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1100px;margin:0 auto 50px;align-items:center}
+.print-visuals{display:flex;gap:20px;justify-content:center}
+.print-visuals .pic{width:210px;height:280px;border-radius:16px;border:1px solid #eee}
+.print-visuals .pic.dark-bg{background:#141416}
+.print-copy ul{padding-right:18px;margin:16px 0;line-height:2}
+.price-table{width:100%;border-collapse:collapse;max-width:700px;margin:0 auto 46px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px #0000000a}
+.price-table th,.price-table td{padding:14px 16px;text-align:right;border-bottom:1px solid #f0f0f0;font-size:14.5px}
+.price-table th{background:#f7f5f1;font-weight:800}
+.size-chart{width:100%;border-collapse:collapse;max-width:900px;margin:0 auto}
+.size-chart th,.size-chart td{padding:12px 14px;text-align:center;border-bottom:1px solid #f0f0f0;font-size:13.5px}
+.size-chart th{background:#111;color:#fff}
+.chart-title{text-align:center;font-weight:800;margin:40px 0 14px;font-size:15px;color:#555}
+
+.order{background:#fff;border-radius:22px;max-width:850px;margin:auto;padding:28px;box-shadow:0 10px 35px #0000000b}form{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{font-weight:700;font-size:14px}input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-top:7px;font-size:15px}textarea{min-height:90px}.full{grid-column:1/-1}.total{background:#f3f3f3;padding:15px;border-radius:10px;font-weight:800}
+footer{background:#101010;color:#ddd;text-align:center;padding:35px}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;text-align:center}.hero p{margin:15px auto}.hero-product{height:420px}.features{grid-template-columns:1fr 1fr}.products{grid-template-columns:1fr 1fr}.promo{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.print-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.products{grid-template-columns:1fr}.features{grid-template-columns:1fr}.hero{padding:35px 5%}.ring{width:290px;height:290px}.hero-product img{width:95%}form{grid-template-columns:1fr}.order{padding:22px}.print-visuals{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="top" data-i18n="shipping">توصيل داخل تونس — الدفع عند الاستلام</div>
+<header>
+  <div class="logo">NOVA<br>WEAR <small>WEAR IT. OWN IT.</small></div>
+  <nav><a href="#home" data-i18n="home">الرئيسية</a><a href="#products" data-i18n="shop">المتجر</a><a href="#printing" data-i18n="printingNav">الطباعة</a><a href="#order" data-i18n="contact">اطلب الآن</a></nav>
+  <div class="actions">
+    <div class="lang">
+      <button onclick="toggleLang()">🌐 <span id="currentLang">العربية</span>⌄</button>
+      <div class="lang-menu" id="langMenu">
+        <button onclick="setLang('ar')">العربية</button><button onclick="setLang('fr')">Français</button><button onclick="setLang('en')">English</button>
+      </div>
+    </div>
+    🛒 <b>0</b>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">NOVA WEAR</div>
+    <h1 data-i18n="heroTitle">البس <span>ستايلك</span></h1>
+    <p data-i18n="heroText">تيشيرتات بجودة عالية وراحة يومية وتصاميم بسيطة تلفت الانتباه.</p>
+    <a href="#products"><button class="btn primary" data-i18n="shopNow">تسوق الآن →</button></a>
+  </div>
+  <div class="hero-product"><div class="ring"></div><img src="white-tshirt.png" alt="NOVA WEAR T-shirt"></div>
+</section>
+
+<div class="features">
+  <div class="feature">🚚 <div><b data-i18n="fast">توصيل سريع</b><span data-i18n="fastSub">داخل تونس</span></div></div>
+  <div class="feature">✓ <div><b data-i18n="quality">جودة ممتازة</b><span data-i18n="qualitySub">خامات مختارة</span></div></div>
+  <div class="feature">💬 <div><b data-i18n="support">دعم 24/7</b><span data-i18n="supportSub">نحن هنا لمساعدتك</span></div></div>
+  <div class="feature">↩ <div><b data-i18n="returns">إرجاع سهل</b><span data-i18n="returnsSub">حسب الشروط</span></div></div>
+</div>
+
+<section id="products">
+  <div class="title"><small data-i18n="collection">مجموعتنا</small><h2 data-i18n="featured">منتجات مختارة</h2></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="products" id="productsGrid"></div>
+</section>
+
+<section class="promo" id="about">
+  <div><small class="eyebrow" data-i18n="special">خاص بك</small><h2 data-i18n="new">المجموعة الجديدة وصلت!</h2><p data-i18n="discover">اكتشف التصاميم الجديدة وطور ستايلك.</p><a href="#order"><button class="btn dark" data-i18n="discoverBtn">اكتشف الآن →</button></a></div>
+  <div class="checks"><div class="check"><b>100% Cotton</b><span data-i18n="cotton">ناعم ومريح</span></div><div class="check"><b data-i18n="print">طباعة بجودة عالية</b><span data-i18n="long">تدوم طويلًا</span></div><div class="check"><b data-i18n="fit">قَصّة مريحة</b><span data-i18n="everyday">للاستعمال اليومي</span></div></div>
+</section>
+
+<section class="print-section" id="printing">
+  <div class="title"><small data-i18n="printSmall">اطبع تصميمك</small><h2 data-i18n="printTitle">قوالب جاهزة للطباعة</h2></div>
+  <div class="print-grid">
+    <div class="print-visuals">
+      <div class="pic"><img src="template_front_light.png" alt="Print template light"></div>
+      <div class="pic dark-bg"><img src="template_front_dark.png" alt="Print template dark"></div>
+    </div>
+    <div class="print-copy">
+      <p data-i18n="printDesc">حدد مكان تصميمك على القالب، اختر اللون والمقاس، ونحن نتكفل بالطباعة والتوصيل — لكل الفئات: رجال، نساء، أطفال، صيفي وشتوي.</p>
+      <ul>
+        <li data-i18n="printLi1">منطقة طباعة موحدة على الصدر (مربع منقّط في القالب)</li>
+        <li data-i18n="printLi2">متوفر على جميع الألوان والموديلات في المتجر</li>
+        <li data-i18n="printLi3">يمكن إرسال تصميمك عبر واتساب بعد تأكيد الطلب</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="price-table">
+    <thead><tr><th data-i18n="printColOption">نوع الطباعة</th><th data-i18n="printColDesc">الوصف</th><th data-i18n="printColPrice">السعر الإضافي</th></tr></thead>
+    <tbody>
+      <tr><td data-i18n="printOpt1">شعار صغير</td><td data-i18n="printOpt1d">حتى A6 — منطقة الصدر</td><td>+5 د.ت</td></tr>
+      <tr><td data-i18n="printOpt2">تصميم متوسط</td><td data-i18n="printOpt2d">حتى A5</td><td>+8 د.ت</td></tr>
+      <tr><td data-i18n="printOpt3">تصميم كامل</td><td data-i18n="printOpt3d">حتى A4 — تغطية الصدر بالكامل</td><td>+12 د.ت</td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-title" data-i18n="adultSizes">مقاسات الكبار (عرض الصدر تقريبًا)</div>
+  <table class="size-chart">
+    <thead><tr><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr></thead>
+    <tbody><tr><td>46 سم</td><td>48 سم</td><td>50 سم</td><td>52 سم</td><td>54 سم</td></tr></tbody>
+  </table>
+  <div class="chart-title" data-i18n="kidsSizes">مقاسات الأطفال (العمر التقريبي)</div>
+  <table class="size-chart">
+    <thead><tr><th>2-3</th><th>4-5</th><th>6-7</th><th>8-9</th><th>10-12</th></tr></thead>
+    <tbody><tr><td data-i18n="years">سنوات</td><td data-i18n="years2">سنوات</td><td data-i18n="years3">سنوات</td><td data-i18n="years4">سنوات</td><td data-i18n="years5">سنة</td></tr></tbody>
+  </table>
+</section>
+
+<section id="order">
+<div class="title"><small data-i18n="orderSmall">اطلب بسهولة</small><h2 data-i18n="orderTitle">تأكيد الطلب</h2></div>
+<div class="order"><form id="orderForm">
+<div><label data-i18n="nameLabel">الاسم واللقب</label><input id="name" required></div>
+<div><label data-i18n="phoneLabel">رقم الهاتف</label><input id="phone" required type="tel"></div>
+<div><label data-i18n="productLabel">المنتج</label><select id="product" onchange="onProductChange()"></select></div>
+<div><label data-i18n="sizeLabel">المقاس</label><select id="size" onchange="updateTotal()"></select></div>
+<div><label data-i18n="colorLabel">اللون</label><select id="color"><option>أبيض</option><option>أسود</option><option>كحلي</option><option>رمادي</option><option>بيج</option><option>أصفر</option><option>أزرق</option><option>أحمر</option><option>طيني</option></select></div>
+<div><label data-i18n="qtyLabel">الكمية</label><input id="qty" type="number" min="1" value="1" onchange="updateTotal()"></div>
+<div class="full"><label data-i18n="addressLabel">العنوان والولاية</label><textarea id="address" required></textarea></div>
+<div class="full total" id="total">المجموع: 29 د.ت</div>
+<div class="full"><button class="btn" style="width:100%;background:#20b85a;color:#fff" type="submit" data-i18n="confirm">تأكيد الطلب عبر WhatsApp</button></div>
+</form></div>
+</section>
+
+<footer>NOVA WEAR — تونس 🇹🇳</footer>
+
+<script>
+const WA_NUMBER="21600000000";
+
+// ---- Product catalog ----
+// sizes: "adult" -> S/M/L/XL/XXL, "kids" -> age ranges
+const PRODUCTS = [
+  {id:"men_tee_white",   img:"men_tee_white.png",       cat:"men",   season:"summer", price:29, sizes:"adult",
+    name:{ar:"تيشيرت رجالي أبيض كلاسيك",fr:"T-shirt Homme Blanc Classique",en:"Men's Classic White Tee"}},
+  {id:"men_tee_black",   img:"men_tee_black.png",       cat:"men",   season:"summer", price:29, sizes:"adult",
+    name:{ar:"تيشيرت رجالي أسود",fr:"T-shirt Homme Noir",en:"Men's Black Tee"}},
+  {id:"men_tee_navy",    img:"men_tee_navy.png",        cat:"men",   season:"summer", price:29, sizes:"adult",
+    name:{ar:"تيشيرت رجالي كحلي",fr:"T-shirt Homme Bleu Marine",en:"Men's Navy Tee"}},
+  {id:"men_hoodie_grey", img:"men_hoodie_grey.png",     cat:"men",   season:"winter", price:59, sizes:"adult",
+    name:{ar:"هودي رجالي رمادي",fr:"Hoodie Homme Gris",en:"Men's Grey Hoodie"}},
+  {id:"men_hoodie_black",img:"men_hoodie_black.png",    cat:"men",   season:"winter", price:59, sizes:"adult",
+    name:{ar:"هودي رجالي أسود",fr:"Hoodie Homme Noir",en:"Men's Black Hoodie"}},
+  {id:"women_tee_cream", img:"women_tee_cream.png",     cat:"women", season:"summer", price:29, sizes:"adult",
+    name:{ar:"تيشيرت نسائي كريمي",fr:"T-shirt Femme Crème",en:"Women's Cream Tee"}},
+  {id:"women_tee_terracotta", img:"women_tee_terracotta.png", cat:"women", season:"summer", price:29, sizes:"adult",
+    name:{ar:"تيشيرت نسائي طيني",fr:"T-shirt Femme Terracotta",en:"Women's Terracotta Tee"}},
+  {id:"women_tee_black", img:"women_tee_black_v.png",   cat:"women", season:"summer", price:29, sizes:"adult",
+    name:{ar:"تيشيرت نسائي أسود",fr:"T-shirt Femme Noir",en:"Women's Black Tee"}},
+  {id:"women_hoodie_beige", img:"women_hoodie_beige.png", cat:"women", season:"winter", price:59, sizes:"adult",
+    name:{ar:"هودي نسائي بيج",fr:"Hoodie Femme Beige",en:"Women's Beige Hoodie"}},
+  {id:"kids_tee_yellow", img:"kids_tee_yellow.png",     cat:"kids",  season:"summer", price:19, sizes:"kids",
+    name:{ar:"تيشيرت أطفال أصفر",fr:"T-shirt Enfant Jaune",en:"Kids' Yellow Tee"}},
+  {id:"kids_tee_blue",   img:"kids_tee_blue.png",       cat:"kids",  season:"summer", price:19, sizes:"kids",
+    name:{ar:"تيشيرت أطفال أزرق",fr:"T-shirt Enfant Bleu",en:"Kids' Blue Tee"}},
+  {id:"kids_hoodie_red", img:"kids_hoodie_red.png",     cat:"kids",  season:"winter", price:35, sizes:"kids",
+    name:{ar:"هودي أطفال أحمر",fr:"Hoodie Enfant Rouge",en:"Kids' Red Hoodie"}},
+];
+
+const CATS = [
+  {id:"all",   ar:"الكل",   fr:"Tous",   en:"All"},
+  {id:"men",   ar:"رجال",   fr:"Hommes", en:"Men"},
+  {id:"women", ar:"نساء",   fr:"Femmes", en:"Women"},
+  {id:"kids",  ar:"أطفال",  fr:"Enfants",en:"Kids"},
+];
+let activeCat = "all";
+
+function seasonLabel(season, lang){
+  const L = {summer:{ar:"صيفي",fr:"Été",en:"Summer"}, winter:{ar:"شتوي",fr:"Hiver",en:"Winter"}};
+  return L[season][lang];
+}
+function catLabel(cat, lang){
+  const c = CATS.find(c=>c.id===cat);
+  return c ? c[lang] : cat;
+}
+
+function renderTabs(){
+  const lang = document.documentElement.lang || 'ar';
+  const wrap = document.getElementById('tabs');
+  wrap.innerHTML = CATS.map(c=>`<button class="tab ${activeCat===c.id?'active':''}" onclick="setCat('${c.id}')">${c[lang]}</button>`).join('');
+}
+function setCat(cat){ activeCat = cat; renderTabs(); renderProducts(); }
+
+function renderProducts(){
+  const lang = document.documentElement.lang || 'ar';
+  const grid = document.getElementById('productsGrid');
+  const list = PRODUCTS.filter(p => activeCat==='all' || p.cat===activeCat);
+  grid.innerHTML = list.map(p => `
+    <article class="card">
+      <div class="pic">
+        <span class="season-badge ${p.season}">${seasonLabel(p.season, lang)}</span>
+        <img src="${p.img}" alt="${p.name[lang]}">
+      </div>
+      <div class="card-body">
+        <h3>${p.name[lang]}</h3>
+        <div class="cat-line">${catLabel(p.cat, lang)}</div>
+        <p class="price">${p.price.toFixed(3)} TND</p>
+        <button class="btn dark" onclick="selectProduct('${p.id}')">${T[lang].buy}</button>
+      </div>
+    </article>
+  `).join('');
+}
+
+function populateProductSelect(){
+  const lang = document.documentElement.lang || 'ar';
+  const sel = document.getElementById('product');
+  sel.innerHTML = PRODUCTS.map(p => `<option value="${p.id}">${p.name[lang]} — ${p.price} TND</option>`).join('');
+}
+
+function populateSizeSelect(sizesType){
+  const lang = document.documentElement.lang || 'ar';
+  const sel = document.getElementById('size');
+  if(sizesType === 'kids'){
+    const ranges = ["2-3","4-5","6-7","8-9","10-12"];
+    sel.innerHTML = ranges.map(r=>`<option>${r} ${lang==='ar'?'سنوات':lang==='fr'?'ans':'yrs'}</option>`).join('');
+  } else {
+    sel.innerHTML = ["S","M","L","XL","XXL"].map((s,i)=>`<option ${i===2?'selected':''}>${s}</option>`).join('');
+  }
+}
+
+function onProductChange(){
+  const id = document.getElementById('product').value;
+  const p = PRODUCTS.find(p=>p.id===id);
+  if(p){ populateSizeSelect(p.sizes); }
+  updateTotal();
+}
+
+function selectProduct(id){
+  document.getElementById('product').value = id;
+  onProductChange();
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+
+function updateTotal(){
+  const lang = document.documentElement.lang || 'ar';
+  const id = document.getElementById('product').value;
+  const p = PRODUCTS.find(p=>p.id===id) || PRODUCTS[0];
+  const q = Number(document.getElementById('qty').value || 1);
+  document.getElementById('total').textContent = (T[lang].orderTitle || 'Order') + ': ' + (p.price*q) + ' TND';
+}
+
+const T={
+ar:{shipping:"توصيل داخل تونس — الدفع عند الاستلام",home:"الرئيسية",shop:"المتجر",printingNav:"الطباعة",about:"من نحن",contact:"اطلب الآن",heroTitle:"البس <span>ستايلك</span>",heroText:"تيشيرتات بجودة عالية وراحة يومية وتصاميم بسيطة تلفت الانتباه.",shopNow:"تسوق الآن →",fast:"توصيل سريع",fastSub:"داخل تونس",quality:"جودة ممتازة",qualitySub:"خامات مختارة",support:"دعم 24/7",supportSub:"نحن هنا لمساعدتك",returns:"إرجاع سهل",returnsSub:"حسب الشروط",collection:"مجموعتنا",featured:"منتجات مختارة",buy:"اطلب الآن",special:"خاص بك",new:"المجموعة الجديدة وصلت!",discover:"اكتشف التصاميم الجديدة وطور ستايلك.",discoverBtn:"اكتشف الآن →",cotton:"ناعم ومريح",print:"طباعة بجودة عالية",long:"تدوم طويلًا",fit:"قَصّة مريحة",everyday:"للاستعمال اليومي",printSmall:"اطبع تصميمك",printTitle:"قوالب جاهزة للطباعة",printDesc:"حدد مكان تصميمك على القالب، اختر اللون والمقاس، ونحن نتكفل بالطباعة والتوصيل — لكل الفئات: رجال، نساء، أطفال، صيفي وشتوي.",printLi1:"منطقة طباعة موحدة على الصدر (مربع منقّط في القالب)",printLi2:"متوفر على جميع الألوان والموديلات في المتجر",printLi3:"يمكن إرسال تصميمك عبر واتساب بعد تأكيد الطلب",printColOption:"نوع الطباعة",printColDesc:"الوصف",printColPrice:"السعر الإضافي",printOpt1:"شعار صغير",printOpt1d:"حتى A6 — منطقة الصدر",printOpt2:"تصميم متوسط",printOpt2d:"حتى A5",printOpt3:"تصميم كامل",printOpt3d:"حتى A4 — تغطية الصدر بالكامل",adultSizes:"مقاسات الكبار (عرض الصدر تقريبًا)",kidsSizes:"مقاسات الأطفال (العمر التقريبي)",years:"سنوات",years2:"سنوات",years3:"سنوات",years4:"سنوات",years5:"سنة",orderSmall:"اطلب بسهولة",orderTitle:"تأكيد الطلب",nameLabel:"الاسم واللقب",phoneLabel:"رقم الهاتف",productLabel:"المنتج",sizeLabel:"المقاس",colorLabel:"اللون",qtyLabel:"الكمية",addressLabel:"العنوان والولاية",confirm:"تأكيد الطلب عبر WhatsApp"},
+fr:{shipping:"Livraison en Tunisie — paiement à la livraison",home:"Accueil",shop:"Boutique",printingNav:"Impression",about:"À propos",contact:"Commander",heroTitle:"Portez <span>votre style</span>",heroText:"Des t-shirts de qualité, confortables au quotidien et au design élégant.",shopNow:"Acheter maintenant →",fast:"Livraison rapide",fastSub:"Partout en Tunisie",quality:"Qualité premium",qualitySub:"Matières sélectionnées",support:"Support 24/7",supportSub:"Nous sommes là pour vous",returns:"Retour facile",returnsSub:"Selon conditions",collection:"Notre collection",featured:"Produits sélectionnés",buy:"Commander",special:"Pour vous",new:"La nouvelle collection est arrivée !",discover:"Découvrez nos nouveaux modèles.",discoverBtn:"Découvrir →",cotton:"Doux et confortable",print:"Impression haute qualité",long:"Durable",fit:"Coupe confortable",everyday:"Pour tous les jours",printSmall:"Imprimez votre design",printTitle:"Modèles prêts à l'impression",printDesc:"Choisissez l'emplacement de votre design, la couleur et la taille — nous nous occupons de l'impression et de la livraison, pour toutes les catégories : hommes, femmes, enfants, été et hiver.",printLi1:"Zone d'impression standard sur la poitrine (cadre pointillé sur le modèle)",printLi2:"Disponible sur toutes les couleurs et modèles de la boutique",printLi3:"Vous pouvez envoyer votre design via WhatsApp après confirmation",printColOption:"Type d'impression",printColDesc:"Description",printColPrice:"Prix supplémentaire",printOpt1:"Petit logo",printOpt1d:"Jusqu'à A6 — zone poitrine",printOpt2:"Design moyen",printOpt2d:"Jusqu'à A5",printOpt3:"Design complet",printOpt3d:"Jusqu'à A4 — poitrine entière",adultSizes:"Tailles adultes (largeur poitrine environ)",kidsSizes:"Tailles enfants (âge approximatif)",years:"ans",years2:"ans",years3:"ans",years4:"ans",years5:"ans",orderSmall:"Commande rapide",orderTitle:"Confirmer la commande",nameLabel:"Nom et prénom",phoneLabel:"Téléphone",productLabel:"Produit",sizeLabel:"Taille",colorLabel:"Couleur",qtyLabel:"Quantité",addressLabel:"Adresse et gouvernorat",confirm:"Confirmer via WhatsApp"},
+en:{shipping:"Delivery across Tunisia — cash on delivery",home:"Home",shop:"Shop",printingNav:"Printing",about:"About us",contact:"Order now",heroTitle:"WEAR YOUR <span>STYLE</span>",heroText:"High-quality T-shirts made for everyday comfort and simple standout style.",shopNow:"SHOP NOW →",fast:"FAST DELIVERY",fastSub:"Across Tunisia",quality:"PREMIUM QUALITY",qualitySub:"Selected materials",support:"24/7 SUPPORT",supportSub:"We are here to help",returns:"EASY RETURNS",returnsSub:"Subject to conditions",collection:"OUR COLLECTION",featured:"Featured Products",buy:"Buy Now",special:"SPECIAL FOR YOU",new:"New Collection Is Here!",discover:"Discover new designs and upgrade your style.",discoverBtn:"DISCOVER NOW →",cotton:"Soft & Comfortable",print:"High Quality Print",long:"Long Lasting",fit:"Perfect Fit",everyday:"For Everyday Wear",printSmall:"Print your design",printTitle:"Ready-to-print templates",printDesc:"Pick where your design sits on the template, choose color and size — we handle printing and delivery, across all categories: men, women, kids, summer and winter.",printLi1:"Standard print zone on the chest (dotted box on the template)",printLi2:"Available on every color and model in the shop",printLi3:"You can send your design via WhatsApp after confirming the order",printColOption:"Print type",printColDesc:"Description",printColPrice:"Extra price",printOpt1:"Small logo",printOpt1d:"Up to A6 — chest area",printOpt2:"Medium design",printOpt2d:"Up to A5",printOpt3:"Full design",printOpt3d:"Up to A4 — full chest coverage",adultSizes:"Adult sizes (approx. chest width)",kidsSizes:"Kids sizes (approx. age)",years:"yrs",years2:"yrs",years3:"yrs",years4:"yrs",years5:"yrs",orderSmall:"QUICK ORDER",orderTitle:"Confirm Order",nameLabel:"Full name",phoneLabel:"Phone number",productLabel:"Product",sizeLabel:"Size",colorLabel:"Color",qtyLabel:"Quantity",addressLabel:"Address & governorate",confirm:"Confirm via WhatsApp"}
+};
+
+function toggleLang(){document.getElementById('langMenu').style.display=document.getElementById('langMenu').style.display==='block'?'none':'block'}
+function setLang(lang){
+ const d=T[lang]; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.getElementById('currentLang').textContent=lang==='ar'?'العربية':lang==='fr'?'Français':'English';
+ document.querySelectorAll('[data-i18n]').forEach(el=>el.innerHTML=d[el.dataset.i18n]||el.innerHTML);
+ renderTabs();
+ renderProducts();
+ populateProductSelect();
+ onProductChange();
+ localStorage.setItem('novaLang',lang); document.getElementById('langMenu').style.display='none';
+}
+document.getElementById('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const lang = document.documentElement.lang || 'ar';
+  const id = document.getElementById('product').value;
+  const p = PRODUCTS.find(p=>p.id===id) || PRODUCTS[0];
+  const q = document.getElementById('qty').value;
+  const msg = `NOVA WEAR%0A${encodeURIComponent(document.getElementById('name').value)}%0A${encodeURIComponent(document.getElementById('phone').value)}%0A${encodeURIComponent(p.name[lang])}%0ASize: ${encodeURIComponent(document.getElementById('size').value)}%0AColor: ${encodeURIComponent(document.getElementById('color').value)}%0AQty: ${q}%0A${encodeURIComponent(document.getElementById('address').value)}%0ATotal: ${p.price*Number(q)} TND`;
+  window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');
+});
+const saved=localStorage.getItem('novaLang'); const auto=navigator.language.toLowerCase().startsWith('fr')?'fr':navigator.language.toLowerCase().startsWith('ar')?'ar':'en'; setLang(saved||auto);
+</script>
+</body>
+</html>
